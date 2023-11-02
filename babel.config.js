@@ -5,7 +5,7 @@ module.exports = function (api) {
 		plugins: [
 			// NOTE: `expo-router/babel` is a temporary extension to `babel-preset-expo`.
 			require.resolve("expo-router/babel"),
-      ["module-resolver", { root: ["./"] }],
+			["module-resolver", { root: ["./"] }],
 			"nativewind/babel",
 		],
 	};
