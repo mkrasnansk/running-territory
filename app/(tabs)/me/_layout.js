@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-const HomeLayout = () => {
+const MeLayout = () => {
 	return <Stack />;
 };
-export default HomeLayout;
+export default MeLayout;

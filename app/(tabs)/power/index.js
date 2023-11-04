@@ -1,13 +1,13 @@
 import { Text, View } from "react-native";
 import { Header } from "../../../src/components/tabs/header";
-const ListTab = () => {
+const PowerTab = () => {
 	return (
 		<View className="flex-1 justify-center items-center">
-			<Header name="List" />
+			<Header name="My body Power" />
 			<View className="flex-1 justify-center ">
-				<Text>List</Text>
+				<Text>PowerTab</Text>
 			</View>
 		</View>
 	);
 };
-export default ListTab;
+export default PowerTab;

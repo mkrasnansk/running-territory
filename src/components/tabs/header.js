@@ -1,23 +1,27 @@
 import { Stack } from "expo-router";
 import React from "react";
 export const Header = ({ name }) => {
-	return (
-		<Stack.Screen
-			headerTitleStyle={{ flex: 1, justifyContent: "center", alignItems: "center" }}
-			options={{
-				headerShown: true,
-				title: name,
-				headerStyle: {
-					backgroundColor: "#fdfaf1",
-					align: "center",
-				},
-				headerTitleStyle: {
-					color: "#3b3f66",
-					fontWeight: "bold",
-				},
-			}}
-		/>
-	);
+  return (
+    <Stack.Screen
+      headerTitleStyle={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+      options={{
+        headerShown: true,
+        title: name,
+        headerStyle: {
+          backgroundColor: "#178a65",
+          align: "center",
+        },
+        headerTitleStyle: {
+          color: "#17f1ac",
+          fontWeight: "bold",
+        },
+      }}
+    />
+  );
 };
 
 // backgroundColor: "#fdfaf1",

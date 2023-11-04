@@ -1,0 +1,13 @@
+{
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "editor.defaultColorDecorators": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "workbench.colorTheme": "Default Dark Modern",
+    "colorHelper.disableShadow": true,
+    "colorHelper.disableGpu": 1,
+    "colorHelper.disableTransparent": true,
+    "editor.colorDecoratorsActivatedOn": "hover",
+    "colorHelper.resident": true,
+    "colorHelper.pickerForm": "largePalette",
+    "editor.minimap.renderCharacters": true
+}
