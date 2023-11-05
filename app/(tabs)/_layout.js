@@ -4,6 +4,9 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import IconComponent from "../../src/components/IconComponent";
 import { useAssets } from "expo-asset";
 import { useEffect, useState } from "react";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+import { persistor, store } from "../../src/store/store";
 
 const image = { uri: "/assets/bg1.svg" };
 const TabsLayout = () => {
@@ -14,65 +17,81 @@ const TabsLayout = () => {
   }, [assets]);
 
   return (
-    <SafeAreaProvider>
-      <View className="flex-1">
-        <ImageBackground style={styles.image} source={image} resizeMode="cover">
-          <Tabs
-            screenOptions={{
-              tabBarActiveTintColor: "#17f1ac",
-              tabBarInactiveTintColor: "#b1f5df",
-              headerShown: false,
-              tabBarStyle: {
-                height: 75,
-                backgroundColor: "#178a65",
-              },
-              tabBarLabelStyle: {
-                fontSize: 15,
-                fontWeight: "bold",
-                marginBottom: 10,
-              },
-            }}
-          >
-            <Tabs.Screen
-              name="power"
-              options={{
-                animation: "flip",
-                tabBarLabel: "Power",
-                title: "power",
-                tabBarIcon: (color) => (
-                  <IconComponent name="faStar" size={24} color={color.color} />
-                ),
-              }}
-            />
-            <Tabs.Screen
-              name="me"
-              options={{
-                tabBarLabel: "Me",
-                title: "me",
-                tabBarIcon: (color) => (
-                  <IconComponent name="faHeart" size={24} color={color.color} />
-                ),
-              }}
-            />
-            <Tabs.Screen
-              name="activities"
-              options={{
-                tabBarLabel: "Activities",
-                title: "activities",
-                tabBarIcon: (color) => (
-                  <IconComponent
-                    name="faRectangleList"
-                    size={24}
-                    color={color.color}
-                  />
-                ),
-              }}
-            />
-          </Tabs>
-          <StatusBar backgroundColor="#178a65" />
-        </ImageBackground>
-      </View>
-    </SafeAreaProvider>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <SafeAreaProvider>
+          <View className="flex-1">
+            <ImageBackground
+              style={styles.image}
+              source={image}
+              resizeMode="cover"
+            >
+              <Tabs
+                screenOptions={{
+                  tabBarActiveTintColor: "#17f1ac",
+                  tabBarInactiveTintColor: "#b1f5df",
+                  headerShown: false,
+                  tabBarStyle: {
+                    height: 75,
+                    backgroundColor: "#178a65",
+                  },
+                  tabBarLabelStyle: {
+                    fontSize: 15,
+                    fontWeight: "bold",
+                    marginBottom: 10,
+                  },
+                }}
+              >
+                <Tabs.Screen
+                  name="power"
+                  options={{
+                    animation: "flip",
+                    tabBarLabel: "Power",
+                    title: "power",
+                    tabBarIcon: (color) => (
+                      <IconComponent
+                        name="faStar"
+                        size={24}
+                        color={color.color}
+                      />
+                    ),
+                  }}
+                />
+                <Tabs.Screen
+                  name="me"
+                  options={{
+                    tabBarLabel: "Me",
+                    title: "me",
+                    tabBarIcon: (color) => (
+                      <IconComponent
+                        name="faHeart"
+                        size={24}
+                        color={color.color}
+                      />
+                    ),
+                  }}
+                />
+                <Tabs.Screen
+                  name="activities"
+                  options={{
+                    tabBarLabel: "Activities",
+                    title: "activities",
+                    tabBarIcon: (color) => (
+                      <IconComponent
+                        name="faRectangleList"
+                        size={24}
+                        color={color.color}
+                      />
+                    ),
+                  }}
+                />
+              </Tabs>
+              <StatusBar backgroundColor="#178a65" />
+            </ImageBackground>
+          </View>
+        </SafeAreaProvider>
+      </PersistGate>
+    </Provider>
   );
 };
 
