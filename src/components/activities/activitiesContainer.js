@@ -8,7 +8,6 @@ export const ActivitiesContainer = () => {
 
   return (
     <View className="flex-1 justify-center items-center">
-      <Text className="font-bold p-2">Activities</Text>
       <FlatList
         className="flex-1 w-full p-2"
         data={activities}

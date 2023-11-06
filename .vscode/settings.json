@@ -9,5 +9,8 @@
     "editor.colorDecoratorsActivatedOn": "hover",
     "colorHelper.resident": true,
     "colorHelper.pickerForm": "largePalette",
-    "editor.minimap.renderCharacters": true
+    "editor.minimap.renderCharacters": true,
+    "[javascript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    }
 }
