@@ -9,11 +9,14 @@ export const activitiesSlice = createSlice({
   initialState,
   reducers: {
     setActivities: (state, action) => {
-      state.data = action.payload;
+      state.data = [...state.data, ...action.payload];
+    },
+    removeActivities: (state) => {
+      state.data = [];
     },
   },
 });
 
-export const { setActivities } = activitiesSlice.actions;
+export const { setActivities, removeActivities } = activitiesSlice.actions;
 
 export default activitiesSlice.reducer;

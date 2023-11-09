@@ -7,7 +7,7 @@ import { ButtonStyled } from "./ButtonStyled";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setToken } from "../store/features/auth/accessSlice";
-import { setActivities } from "../store/features/activities/activitiesSlice";
+import { removeActivities, setActivities } from "../store/features/activities/activitiesSlice";
 
 const discovery = {
   authorizationEndpoint: "https://www.strava.com/oauth/mobile/authorize",
@@ -34,6 +34,7 @@ export default function StravaDataContainer() {
   const dispatch = useDispatch();
   const localToken = useSelector((state) => state.access.token);
   const activities = useSelector((state) => state.activities.data);
+  const [page, setPage] = useState(2)
 
   const [request, response, promptAsync] = useAuthRequest(
     {
@@ -67,12 +68,25 @@ export default function StravaDataContainer() {
     dispatch(setActivities(activitiesCall.data))
   };
 
+  const handleAddNext30Activities = async () => {
+    console.log("add 30");
+    const activitiesCall = await axios.get(
+      `https://www.strava.com/api/v3/athlete/activities?access_token=${localToken}&page=${page}`
+    );
+    dispatch(setActivities(activitiesCall.data))
+    setPage(page+1)
+  };
+  const handleRemoveActivities = () => {
+    dispatch(removeActivities())
+  }
+
   useEffect(() => {
     console.log(process.env.REACT_APP_STRAVA_ACCESS_TOKEN);
     console.log("4bbfb549dba480179e27ddf5bd7114ca43e5b7fa");
     console.log(activities);
     console.log(localToken);
-}, [localToken, activities]);
+    console.log(page);
+  }, [localToken, activities]);
 
   return (
     <View className="flex space-y-4">
@@ -81,6 +95,12 @@ export default function StravaDataContainer() {
       </View>
       <View>
         <ButtonStyled text="Refresh data" cb={refreshStrava} />
+      </View>
+      <View>
+        <ButtonStyled text="Add next 30 data" cb={handleAddNext30Activities} />
+      </View>
+      <View>
+        <ButtonStyled text="Remove data" cb={handleRemoveActivities} />
       </View>
     </View>
   );

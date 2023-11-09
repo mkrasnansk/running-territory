@@ -8,6 +8,18 @@ export const DescribeItem = ({ dateStr, typeActivity, hr, elevation }) => {
         switch (typeActivity) {
             case 'Run':
                 return 'faPersonRunning'
+            case 'Soccer':
+                return 'faFutbol'
+            case 'Workout':
+                return 'faDumbbell'
+            case 'Ride':
+                return 'faPersonBiking'
+            case 'Swim':
+                return 'faPersonSwimming'
+            case 'Hike':
+                return 'faPersonHiking'
+            case 'Walk':
+                return 'faPersonWalking'
             default:
                 return 'faStopwatch20'
         }
@@ -18,35 +30,15 @@ export const DescribeItem = ({ dateStr, typeActivity, hr, elevation }) => {
 
             <View className='w-2/3 flex space-y-1'>
                 <Text className='text-xs' >{formatDateToLocalSlovak(dateStr)}</Text>
-                {/* <Text>{typeActivity}</Text> */}
+                <Text className='text-xs' >{typeActivity}</Text>
 
-                {/* <IconComponent
-                isSolid
-                name='faPersonBiking'
-                size={24}
-            />
-            <IconComponent
-                isSolid
-                name='faPersonWalking'
-                size={24}
-            />
-            <IconComponent
-                isSolid
-                name='faPersonSwimming'
-                size={24}
-            />
-            <IconComponent
-                isSolid
-                name='faStopwatch20'
-                size={24}
-            /> */}
-                <View className='flex flex-row space-x-1 items-center'>
+                {!!hr && <View className='flex flex-row space-x-1 items-center'>
                     <IconComponent
                         name={'faHeart'}
                         size={16}
                     />
                     <Text className='text-xs'>{hr.toFixed(0)}</Text>
-                </View>
+                </View>}
                 <View className='flex flex-row space-x-1 items-center'>
                     <IconComponent
                         isSolid
