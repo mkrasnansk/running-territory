@@ -81,11 +81,11 @@ export default function StravaDataContainer() {
   }
 
   useEffect(() => {
-    console.log(process.env.REACT_APP_STRAVA_ACCESS_TOKEN);
-    console.log("4bbfb549dba480179e27ddf5bd7114ca43e5b7fa");
-    console.log(activities);
-    console.log(localToken);
-    console.log(page);
+    // console.log(process.env.REACT_APP_STRAVA_ACCESS_TOKEN);
+    // console.log("4bbfb549dba480179e27ddf5bd7114ca43e5b7fa");
+    // console.log(activities);
+    // console.log(localToken);
+    // console.log(page);
   }, [localToken, activities]);
 
   return (

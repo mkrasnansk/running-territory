@@ -53,13 +53,13 @@ export const calculateAveragePace = (time, distance) => {
   return formattedPace;
 };
 
+
+
 export const getLastWeekDates = () => {
   const currentDate = new Date();
   const currentDay = currentDate.getDay(); // Neděle = 0, Pondělí = 1, ..., Sobota = 6
-  console.log(currentDay, 'currentDay');
 
   const daysToLastMonday = currentDay === 1 ? 0 : (currentDay === 0 ? 6 : currentDay - 1); // Kolik dní zpět od aktuálního dne je pondělí minulého týdne
-  console.log(daysToLastMonday, 'daysToLastMonday');
 
   let lastMonday = new Date(currentDate);
   lastMonday.setDate(currentDate.getDate() - daysToLastMonday);
@@ -89,7 +89,40 @@ export const getDaysBetweenDates = (startDate, endDate) => {
     daysArray.push(new Date(currentDate));
     currentDate.setDate(currentDate.getDate() + 1);
   }
-  daysArray =daysArray.map(e => e.toISOString())
+  daysArray = daysArray.map(e => e.toISOString())
 
   return daysArray;
+}
+/**
+ * 
+ * 
+ * 
+ */
+export const getMonthDates = (rok, data) => {
+
+  const yearMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+  const arrMonthsYear = yearMonths.map(numMesiac => {
+    const prvyDenVMesiaci = new Date(rok, numMesiac - 1, 1).toISOString();
+    const poslednyDenVMesiaci = new Date(rok, numMesiac, 0).toISOString();
+
+    let dayData = getDaysBetweenDates(prvyDenVMesiaci, poslednyDenVMesiaci)
+    console.log(dayData);
+
+    const monthArr = dayData.map((day, idx) => {
+      const matchingDays = data.filter((matchDate) => matchDate.start_date_local.split('T')[0] === day.split('T')[0]);
+      const val = matchingDays.reduce((accumulator, currentValue) => {
+        return accumulator + Number(currentValue.distance);
+      }, 0);
+      return (val / 1000).toFixed(2)
+    })
+
+    const monthResult = monthArr.reduce((a, b) => {
+      return a + Number(b)
+    }, 0)
+
+    return monthResult
+  })
+  console.log(arrMonthsYear);
+  return arrMonthsYear
 }

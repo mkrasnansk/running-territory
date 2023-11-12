@@ -85,6 +85,13 @@ const TabsLayout = () => {
                     ),
                   }}
                 />
+                <Tabs.Screen
+                  name="detail"
+                  options={{
+                    tabBarLabel: "activities/detail",
+                    title: "activity detail",
+                  }}
+                />
               </Tabs>
               <StatusBar backgroundColor="#178a65" />
             </ImageBackground>

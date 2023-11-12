@@ -1,15 +1,12 @@
-import { View, Text, Dimensions } from 'react-native'
 import React from 'react'
-import { useSelector } from 'react-redux'
+import { Dimensions, Text, View } from 'react-native'
+import { BarChart } from 'react-native-chart-kit'
 import { getDaysBetweenDates, getLastWeekDates } from '../../helpers/timeFunctions'
-import { BarChart, LineChart } from 'react-native-chart-kit'
 
-export const WeekChart = () => {
-    const fill = useSelector(state => state.colors)
-    const activities = useSelector(state => state.activities.data)
+export const WeekChart = ({data, colors}) => {
 
     const { lastMonday, lastSunday, currentMonday } = getLastWeekDates();
-    let lastWeekDaysActivity = activities.filter(e => e.start_date_local >= lastMonday && e.start_date_local <= lastSunday)
+    let lastWeekDaysActivity = data.filter(e => e.start_date_local >= lastMonday && e.start_date_local <= lastSunday)
     let dayData = getDaysBetweenDates(lastMonday, lastSunday)
 
     const weekArr = dayData.map((day, idx) => {
@@ -18,10 +15,9 @@ export const WeekChart = () => {
         const val = matchingDays.reduce((accumulator, currentValue) => {
             return accumulator + Number(currentValue.distance);
         }, 0);
-        return val
+        return (val / 1000).toFixed(2)
     })
-    console.log(weekArr);
-    const data = {
+    const chardata = {
         labels: ['po', 'ut', 'st', 'št', 'pia', 'so', 'ne'],
         datasets: [
             {
@@ -32,33 +28,32 @@ export const WeekChart = () => {
 
     return (
         <View className='w-full flex-1 items-center'>
+            <Text className='font-bold text-lg text-primary' >Last Week activity</Text>
             <BarChart
-                data={data}
-                width={Dimensions.get("window").width - 20} 
+                data={chardata}
+                width={Dimensions.get("window").width - 20}
                 height={220}
                 yAxisLabel=""
                 yAxisSuffix="km"
                 yAxisInterval={1} // optional, defaults to 1
                 chartConfig={{
-                    backgroundColor: fill.primary,
-                    backgroundGradientFrom: fill.primary,
-                    backgroundGradientTo: fill.secondary,
+                    backgroundColor: colors.primary,
+                    backgroundGradientFrom: colors.primary,
+                    backgroundGradientTo: colors.secondary,
                     decimalPlaces: 2, // optional, defaults to 2dp
-                    color: (opacity = 1) => fill.active,
-                    labelColor: (opacity = 1) => fill.inactive,
+                    color: (opacity = 1) => colors.active,
+                    labelColor: (opacity = 1) => colors.inactive,
                     style: {
-                        borderRadius: 16,
                     },
                     propsForDots: {
                         r: "6",
                         strokeWidth: "2",
-                        stroke: fill.primary
+                        stroke: colors.primary
                     }
                 }}
                 bezier
                 style={{
-                    marginVertical: 8,
-                    borderRadius: 16
+                    borderRadius: 8,
                 }}
             />
         </View>
