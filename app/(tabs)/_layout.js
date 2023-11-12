@@ -60,6 +60,7 @@ const TabsLayout = () => {
                 <Tabs.Screen
                   name="me"
                   options={{
+                    animation: "flip",
                     tabBarLabel: "Me",
                     title: "me",
                     tabBarIcon: (color) => (
@@ -74,6 +75,7 @@ const TabsLayout = () => {
                 <Tabs.Screen
                   name="activities"
                   options={{
+                    animation: "flip",
                     tabBarLabel: "Activities",
                     title: "activities",
                     tabBarIcon: (color) => (
@@ -83,13 +85,6 @@ const TabsLayout = () => {
                         color={color.color}
                       />
                     ),
-                  }}
-                />
-                <Tabs.Screen
-                  name="detail"
-                  options={{
-                    tabBarLabel: "activities/detail",
-                    title: "activity detail",
                   }}
                 />
               </Tabs>

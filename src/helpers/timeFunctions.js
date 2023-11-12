@@ -107,7 +107,7 @@ export const getMonthDates = (rok, data) => {
     const poslednyDenVMesiaci = new Date(rok, numMesiac, 0).toISOString();
 
     let dayData = getDaysBetweenDates(prvyDenVMesiaci, poslednyDenVMesiaci)
-    console.log(dayData);
+    // console.log(dayData);
 
     const monthArr = dayData.map((day, idx) => {
       const matchingDays = data.filter((matchDate) => matchDate.start_date_local.split('T')[0] === day.split('T')[0]);
@@ -123,6 +123,6 @@ export const getMonthDates = (rok, data) => {
 
     return monthResult
   })
-  console.log(arrMonthsYear);
+  // console.log(arrMonthsYear);
   return arrMonthsYear
 }
