@@ -46,7 +46,7 @@ export default function StravaDataContainer() {
     },
     discovery
   );
-
+  //------------------------------------------------------------------------------------------------------------------------------------------authStrava
   const authStrava = async () => {
     const res = await request.promptAsync(discovery.authorizationEndpoint);
     const oauthUrl = `https://www.strava.com/oauth/token?client_id=${id}&client_secret=${secret}&code=${res.params.code}&grant_type=authorization_code`;
@@ -60,6 +60,7 @@ export default function StravaDataContainer() {
     dispatch(setActivities(activitiesCall.data))
   };
 
+  //------------------------------------------------------------------------------------------------------------------------------------------refreshStrava
   const refreshStrava = async () => {
     console.log("refresh");
     const activitiesCall = await axios.get(
@@ -68,14 +69,17 @@ export default function StravaDataContainer() {
     dispatch(setActivities(activitiesCall.data))
   };
 
+  //------------------------------------------------------------------------------------------------------------------------------------------handleAddNext30Activities
   const handleAddNext30Activities = async () => {
     console.log("add 30");
     const activitiesCall = await axios.get(
       `https://www.strava.com/api/v3/athlete/activities?access_token=${localToken}&page=${page}`
     );
     dispatch(setActivities(activitiesCall.data))
-    setPage(page+1)
+    setPage(page + 1)
   };
+  
+  //------------------------------------------------------------------------------------------------------------------------------------------handleRemoveActivities
   const handleRemoveActivities = () => {
     dispatch(removeActivities())
   }

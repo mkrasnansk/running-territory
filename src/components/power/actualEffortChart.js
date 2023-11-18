@@ -31,9 +31,6 @@ export const ActualEffortChart = ({ data, colors }) => {
         labelColor: () => colors.inactive,
     };
 
-    const handlePressMonth = (e) => {
-        console.log(e, 'handlePressMonth');
-    }
     return (
         <View className='w-full flex-1 items-center'>
             <Text className='font-bold text-lg text-primary' >Year effort</Text>
@@ -46,7 +43,6 @@ export const ActualEffortChart = ({ data, colors }) => {
                 style={{
                     borderRadius: 8
                 }}
-                onDayPress={handlePressMonth}
             />
         </View>
     )

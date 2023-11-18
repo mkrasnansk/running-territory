@@ -24,7 +24,7 @@ export const MonthChart = ({ data, colors }) => {
     })
     const handlePressDay = (e) => {
         console.log(e);
-        router.push({ pathname: `power/${e.date}`, params: { dataId: e.data.map(e => e.id), count: e.count, date: e.date } });
+        !!e.data && e.data.length && router.push({ pathname: `power/${e.date}`, params: { dataId: e.data.map(e => e.id), count: e.count, date: e.date } });
     }
 
     return (
