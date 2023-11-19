@@ -5,8 +5,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import React from "react";
 import { View } from "react-native";
 
-const IconComponent = ({ name, color, size, isBrand, isSolid, isRegular, style }) => {
-	const icon = isBrand ? brands[name] : isSolid ? iconsSolid[name] : isRegular ? iconsRegular[name] : iconsRegular[name];
+const IconComponent = ({ name, color, size, iconType, style }) => {
+	const icon = iconType === 'isBrand' ? brands[name] : iconType === 'isSolid' ? iconsSolid[name] : iconType === 'isRegular' ? iconsRegular[name] : iconsRegular[name]
 	const fallbackIcon = iconsRegular["faCircleQuestion"];
 
 	return (

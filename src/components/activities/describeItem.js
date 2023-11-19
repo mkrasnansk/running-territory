@@ -41,7 +41,7 @@ export const DescribeItem = ({ dateStr, typeActivity, hr, elevation }) => {
                 </View>}
                 <View className='flex flex-row space-x-1 items-center'>
                     <IconComponent
-                        isSolid
+                        iconType={'isSolid'}
                         name={'faArrowUpRightDots'}
                         size={16}
                     />
@@ -50,7 +50,7 @@ export const DescribeItem = ({ dateStr, typeActivity, hr, elevation }) => {
             </View>
             <View className='w-1/3'>
                 <IconComponent
-                    isSolid
+                    iconType={'isSolid'}
                     name={type()}
                     size={24}
                 />

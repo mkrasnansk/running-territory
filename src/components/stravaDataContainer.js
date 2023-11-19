@@ -6,8 +6,9 @@ import { Text, View } from "react-native";
 import { ButtonStyled } from "./ButtonStyled";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-import { setToken } from "../store/features/auth/accessSlice";
+import { removeAccess, setCode, setRefresh, setToken } from "../store/features/auth/accessSlice";
 import { removeActivities, setActivities } from "../store/features/activities/activitiesSlice";
+import { checkNewActivities } from "../helpers/stravaDataFunctions";
 
 const discovery = {
   authorizationEndpoint: "https://www.strava.com/oauth/mobile/authorize",
@@ -17,10 +18,6 @@ const discovery = {
 
 const id = process.env.REACT_APP_STRAVA_ID;
 const secret = process.env.REACT_APP_STRAVA_SECRET;
-const refreshToken = process.env.REACT_APP_STRAVA_REFRESH_TOKEN;
-const accessToken = process.env.REACT_APP_STRAVA_ACCESS_TOKEN;
-const activities_link = "https://www.strava.com/api/v3/athlete";
-
 const responseType = "code";
 const approvalPrompt = "auto";
 const scope = "read_all";
@@ -33,8 +30,8 @@ WebBrowser.maybeCompleteAuthSession();
 export default function StravaDataContainer() {
   const dispatch = useDispatch();
   const localToken = useSelector((state) => state.access.token);
+  const colors = useSelector((state) => state.colors);
   const activities = useSelector((state) => state.activities.data);
-  const [page, setPage] = useState(2)
 
   const [request, response, promptAsync] = useAuthRequest(
     {
@@ -46,65 +43,63 @@ export default function StravaDataContainer() {
     },
     discovery
   );
+  //------------------------------------------------------------------------------------------------------------------------------------------handleAddNext30Activities
+  const handleAddNext30Activities = async (page, access) => {
+    console.log("add 30");
+    const activitiesCall = await axios.get(
+      `https://www.strava.com/api/v3/athlete/activities?access_token=${access}&page=${page}&per_page=200`
+    );
+    return activitiesCall.data
+  };
+
   //------------------------------------------------------------------------------------------------------------------------------------------authStrava
   const authStrava = async () => {
     const res = await request.promptAsync(discovery.authorizationEndpoint);
     const oauthUrl = `https://www.strava.com/oauth/token?client_id=${id}&client_secret=${secret}&code=${res.params.code}&grant_type=authorization_code`;
     // console.log(oauthUrl);
+    dispatch(setCode(res.params.code))
     const authCall = await axios.post(oauthUrl);
-    // console.log(authCall);
-    const activitiesCall = await axios.get(
-      `https://www.strava.com/api/v3/athlete/activities?access_token=${authCall.data.access_token}`
-    );
+
+    dispatch(setRefresh(authCall.data.refresh_token));
     dispatch(setToken(authCall.data.access_token));
-    dispatch(setActivities(activitiesCall.data))
+
+
+    let newsActivities = []
+    let page = 1
+    let isFullPage
+    console.log('full page');
+    do {
+      console.log('next do');
+      isFullPage = await handleAddNext30Activities(page, authCall.data.access_token)
+      newsActivities = checkNewActivities(isFullPage, newsActivities)
+      page += 1
+      console.log(newsActivities.length);
+    } while (isFullPage.length === 200 && newsActivities.length < 600);
+
+
+    dispatch(setActivities(newsActivities))
+
   };
 
-  //------------------------------------------------------------------------------------------------------------------------------------------refreshStrava
-  const refreshStrava = async () => {
-    console.log("refresh");
-    const activitiesCall = await axios.get(
-      `https://www.strava.com/api/v3/athlete/activities?access_token=${localToken}`
-    );
-    dispatch(setActivities(activitiesCall.data))
-  };
-
-  //------------------------------------------------------------------------------------------------------------------------------------------handleAddNext30Activities
-  const handleAddNext30Activities = async () => {
-    console.log("add 30");
-    const activitiesCall = await axios.get(
-      `https://www.strava.com/api/v3/athlete/activities?access_token=${localToken}&page=${page}`
-    );
-    dispatch(setActivities(activitiesCall.data))
-    setPage(page + 1)
-  };
-  
   //------------------------------------------------------------------------------------------------------------------------------------------handleRemoveActivities
   const handleRemoveActivities = () => {
     dispatch(removeActivities())
+    dispatch(removeAccess(''))
   }
 
   useEffect(() => {
-    // console.log(process.env.REACT_APP_STRAVA_ACCESS_TOKEN);
-    // console.log("4bbfb549dba480179e27ddf5bd7114ca43e5b7fa");
-    // console.log(activities);
+    // console.log(localCode);
     // console.log(localToken);
-    // console.log(page);
+    // console.log(localRefresh, 'refresh');
   }, [localToken, activities]);
 
   return (
-    <View className="flex space-y-4">
+    <View className="flex flex-col space-y-4">
       <View>
-        <ButtonStyled text="Connect to strava" cb={authStrava} />
+        <ButtonStyled text="Connect to strava" icon='faStrava' color={colors.strava} iconType={'isBrand'} iconSize={25} cb={authStrava} />
       </View>
       <View>
-        <ButtonStyled text="Refresh data" cb={refreshStrava} />
-      </View>
-      <View>
-        <ButtonStyled text="Add next 30 data" cb={handleAddNext30Activities} />
-      </View>
-      <View>
-        <ButtonStyled text="Remove data" cb={handleRemoveActivities} />
+        <ButtonStyled text="Remove data" icon='faTrash' color={colors.strava} iconType={'isSolid'} iconSize={25} cb={handleRemoveActivities} />
       </View>
     </View>
   );
