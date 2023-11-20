@@ -1,13 +1,13 @@
 import React from 'react';
-import { Dimensions, ScrollView, Text, View } from 'react-native';
+import { Dimensions, ScrollView, View } from 'react-native';
 import { formatTimeFromSeconds } from '../../../helpers/timeFunctions';
 import { CirclesContainer } from './circlesContainer';
+import { LapsChart } from './lapsChart';
 import { MapContainer } from './mapContainer';
 import { StatusDetailContainer } from './statusDetailContainer';
-import { LineChart } from 'react-native-chart-kit';
-import { LapsChart } from './lapsChart';
+import { ItemDetailInfo } from './itemDetailInfo';
 
-export const DetailContainer = ({ data =[] }) => {
+export const DetailContainer = ({ data = [] }) => {
 
     return (
         <ScrollView>
@@ -22,7 +22,8 @@ export const DetailContainer = ({ data =[] }) => {
                         <StatusDetailContainer item={item} />
                         <MapContainer start={item.start_latlng} end={item.end_latlng} polyline={item.map.summary_polyline} />
                         <CirclesContainer distanceKm={distanceKm} elapsedtime={elapsedtime} item={item} />
-                        <LapsChart />
+                        <LapsChart item={item} />
+                        <ItemDetailInfo id={item.id} />
                     </View>
                 )
             })}

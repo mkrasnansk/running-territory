@@ -39,7 +39,7 @@ export const MeContainer = () => {
 		dispatch(setActivities(newsActivities))
 	};
 	useEffect(() => {
-		// refreshStrava() // TOTO TREBA ZAPNUT PRI BUILDE
+		 //refreshStrava() // TOTO TREBA ZAPNUT PRI BUILDE
 	}, [])
 
 

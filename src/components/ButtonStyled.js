@@ -3,9 +3,10 @@ import { Pressable, Text } from "react-native";
 import IconComponent from "./IconComponent";
 import { View } from "react-native";
 import { getContrastColor } from "../helpers/colorFunctions";
+import { TouchableOpacity } from "react-native";
 export const ButtonStyled = ({ icon, iconType, iconSize, text, cb, color }) => {
   return (
-    <Pressable
+    <TouchableOpacity
       className="p-4 rounded-md "
       onPress={cb}
       style={{ backgroundColor: color }}
@@ -23,6 +24,6 @@ export const ButtonStyled = ({ icon, iconType, iconSize, text, cb, color }) => {
         }
         <Text className="font-bold " style={{ color: getContrastColor(color) }}>{text}</Text>
       </View>
-    </Pressable>
+    </TouchableOpacity>
   );
 };

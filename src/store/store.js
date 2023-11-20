@@ -6,7 +6,7 @@ import rootReducer from "./reducers";
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
-  whitelist: ["access", "activities"],
+  whitelist: ["access", "activities", 'activitiesDetails'],
   blacklist: [],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -14,6 +14,7 @@ export const store = configureStore({
   reducer: persistedReducer,
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
+      immutableCheck: false,
       serializableCheck: false,
     }),
 });

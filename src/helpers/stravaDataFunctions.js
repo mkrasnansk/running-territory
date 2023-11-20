@@ -9,7 +9,7 @@ export const checkNewActivities = (news = [], old = []) => {
     console.log(addNews);
     console.log(addOldNews);
 
-    const activities = !!old.length ? !!addNews.length ? addOldNews : old : news
+    const activities = old.length ? addNews.length ? addOldNews : old : news
 
     return activities
 }

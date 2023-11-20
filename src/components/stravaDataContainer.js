@@ -84,7 +84,7 @@ export default function StravaDataContainer() {
   //------------------------------------------------------------------------------------------------------------------------------------------handleRemoveActivities
   const handleRemoveActivities = () => {
     dispatch(removeActivities())
-    dispatch(removeAccess(''))
+    // dispatch(removeAccess(''))
   }
 
   useEffect(() => {

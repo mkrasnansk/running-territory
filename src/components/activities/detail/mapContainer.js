@@ -13,7 +13,7 @@ export const MapContainer = ({ start, end, polyline }) => {
     return (
         <View className='flex flex-row' >
             <MapView className='w-full' style={{
-                height: 400,
+                height: 200,
             }} initialRegion={{
                 latitude: start[0],
                 longitude: start[1],
