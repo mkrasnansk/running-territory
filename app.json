@@ -16,7 +16,8 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.runningterritory"
     },
     "android": {
       "adaptiveIcon": {
@@ -31,6 +32,14 @@
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "7e45d524-9114-4047-91c5-0c1f5bba7743"
+      }
+    }
   }
 }
