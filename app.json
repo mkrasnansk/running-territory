@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "running-territory",
+    "name": "Running Territory",
     "slug": "running-territory",
     "scheme": "runningterritory",
     "version": "1.0.0",
@@ -16,10 +16,12 @@
       "**/*"
     ],
     "ios": {
+      "buildNumber":"1.0.0",
       "supportsTablet": true,
       "bundleIdentifier": "com.anonymous.runningterritory"
     },
     "android": {
+      "versionCode":1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#178a65"
