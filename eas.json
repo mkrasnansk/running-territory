@@ -3,7 +3,37 @@
     "version": ">= 5.9.3"
   },
   "build": {
+    "test": {
+      "env": {
+        "REACT_APP_STRAVA_ID": "68395",
+        "REACT_APP_STRAVA_SECRET": "cb94c989e793e5881b5770cdfd1ba97efd6babbc",
+        "REACT_APP_STRAVA_REFRESH_TOKEN": "a942961f85b12873b505f4e50317d3d9c3c5a578",
+        "REACT_APP_STRAVA_ACCESS_TOKEN": "4bbfb549dba480179e27ddf5bd7114ca43e5b7fa",
+        "REACT_APP_GOOGLE_MAPS_KEY": "AIzaSyDiHBF4D8b6d7E6SFLWYt-KbSKlpRHTp6o",
+        "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C"
+      },
+      "distribution": "internal"
+    },
+    "production": {
+      "env": {
+        "REACT_APP_STRAVA_ID": "68395",
+        "REACT_APP_STRAVA_SECRET": "cb94c989e793e5881b5770cdfd1ba97efd6babbc",
+        "REACT_APP_STRAVA_REFRESH_TOKEN": "a942961f85b12873b505f4e50317d3d9c3c5a578",
+        "REACT_APP_STRAVA_ACCESS_TOKEN": "4bbfb549dba480179e27ddf5bd7114ca43e5b7fa",
+        "REACT_APP_GOOGLE_MAPS_KEY": "AIzaSyDiHBF4D8b6d7E6SFLWYt-KbSKlpRHTp6o",
+        "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C"
+      },
+      "distribution": "internal"
+    },
     "development": {
+      "env": {
+        "REACT_APP_STRAVA_ID": "68395",
+        "REACT_APP_STRAVA_SECRET": "cb94c989e793e5881b5770cdfd1ba97efd6babbc",
+        "REACT_APP_STRAVA_REFRESH_TOKEN": "a942961f85b12873b505f4e50317d3d9c3c5a578",
+        "REACT_APP_STRAVA_ACCESS_TOKEN": "4bbfb549dba480179e27ddf5bd7114ca43e5b7fa",
+        "REACT_APP_GOOGLE_MAPS_KEY": "AIzaSyDiHBF4D8b6d7E6SFLWYt-KbSKlpRHTp6o",
+        "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C"
+      },
       "distribution": "internal",
       "android": {
         "gradleCommand": ":app:assembleDebug"
@@ -13,9 +43,22 @@
       }
     },
     "preview": {
+      "env": {
+        "REACT_APP_STRAVA_ID": "68395",
+        "REACT_APP_STRAVA_SECRET": "cb94c989e793e5881b5770cdfd1ba97efd6babbc",
+        "REACT_APP_STRAVA_REFRESH_TOKEN": "a942961f85b12873b505f4e50317d3d9c3c5a578",
+        "REACT_APP_STRAVA_ACCESS_TOKEN": "4bbfb549dba480179e27ddf5bd7114ca43e5b7fa",
+        "REACT_APP_GOOGLE_MAPS_KEY": "AIzaSyDiHBF4D8b6d7E6SFLWYt-KbSKlpRHTp6o",
+        "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C"
+      },
+      "android": {
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "buildConfiguration": "Debug"
+      },
       "distribution": "internal"
-    },
-    "production": {}
+    }
   },
   "submit": {
     "production": {}
