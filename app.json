@@ -18,7 +18,7 @@
     "ios": {
       "buildNumber":"1.0.0",
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.runningterritory"
+      "bundleIdentifier": "com.mkrasnansk.runningterritory"
     },
     "android": {
       "versionCode":1,
@@ -26,7 +26,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#178a65"
       },
-      "package": "com.anonymous.runningterritory"
+      "package": "com.mkrasnansk.runningterritory"
     },
     "web": {
       "favicon": "./assets/favicon.png",
