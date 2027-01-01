@@ -19,7 +19,7 @@
     "@mapbox/polyline": "^1.2.1",
     "@react-native-async-storage/async-storage": "1.18.2",
     "@reduxjs/toolkit": "^1.9.7",
-    "axios": "^1.6.0",
+    "axios": "^1.22.0",
     "babel-plugin-macros": "^3.1.0",
     "expo": "~49.0.15",
     "expo-asset": "~8.10.1",
